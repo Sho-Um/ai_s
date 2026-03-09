@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tools Strategic Guide 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Noto+Sans+JP:wght@200;300;400;500;700;900&family=Bebas+Neue&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg-primary: #0a0a0c;
+  --bg-secondary: #111114;
+  --bg-card: #16161a;
+  --bg-card-hover: #1c1c22;
+  --gold-primary: #c9a84c;
+  --gold-light: #e8d48b;
+  --gold-dark: #8a6f2f;
+  --gold-glow: rgba(201, 168, 76, 0.15);
+  --text-primary: #e8e6e1;
+  --text-secondary: #9a9890;
+  --text-muted: #5a5850;
+  --accent-blue: #4a7c9b;
+  --accent-emerald: #3d8b6e;
+  --accent-rose: #9b4a6a;
+  --accent-violet: #6a4a9b;
+  --border: rgba(201, 168, 76, 0.12);
+  --border-strong: rgba(201, 168, 76, 0.25);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Noto Sans JP', sans-serif;
+  font-weight: 300;
+  line-height: 1.8;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--gold-primary);
+  color: var(--bg-primary);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-primary); }
+::-webkit-scrollbar-thumb { background: var(--gold-dark); border-radius: 3px; }
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ─── HERO ─── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(ellipse at 30% 20%, rgba(201,168,76,0.06) 0%, transparent 50%),
+              radial-gradient(ellipse at 70% 80%, rgba(74,124,155,0.04) 0%, transparent 50%);
+  animation: heroGlow 20s ease-in-out infinite alternate;
+}
+
+@keyframes heroGlow {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(-5%, 3%) rotate(3deg); }
+}
+
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 2rem;
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 1s 0.3s ease forwards;
+}
+
+.hero-label::before, .hero-label::after {
+  content: '───';
+  margin: 0 1rem;
+  color: var(--gold-dark);
+}
+
+.hero-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3.5rem, 10vw, 9rem);
+  letter-spacing: 0.05em;
+  line-height: 0.95;
+  color: var(--text-primary);
+  position: relative;
+  opacity: 0;
+  animation: fadeUp 1s 0.5s ease forwards;
+}
+
+.hero-title span {
+  display: block;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold-primary), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1rem, 2.5vw, 1.6rem);
+  font-weight: 300;
+  font-style: italic;
+  color: var(--text-secondary);
+  margin-top: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 0.7s ease forwards;
+}
+
+.hero-date {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 3rem;
+  letter-spacing: 0.2em;
+  opacity: 0;
+  animation: fadeUp 1s 0.9s ease forwards;
+}
+
+.hero-scroll {
+  position: absolute;
+  bottom: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  opacity: 0;
+  animation: fadeUp 1s 1.2s ease forwards;
+}
+
+.hero-scroll span {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold-primary), transparent);
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0%, 100% { opacity: 0.3; transform: scaleY(0.6); }
+  50% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── NAV ─── */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  padding: 1rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: rgba(10, 10, 12, 0.85);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transform: translateY(-100%);
+  transition: transform 0.4s ease;
+}
+
+.nav.visible { transform: translateY(0); }
+
+.nav-logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover { color: var(--gold-primary); }
+
+/* ─── SECTIONS ─── */
+.section {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 6rem 2rem;
+}
+
+.section-header {
+  margin-bottom: 4rem;
+}
+
+.section-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 5rem;
+  line-height: 1;
+  background: linear-gradient(135deg, var(--gold-primary), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  opacity: 0.3;
+}
+
+.section-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin-top: -0.5rem;
+}
+
+.section-title-en {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--gold-dark);
+  margin-top: 0.3rem;
+}
+
+.section-divider {
+  width: 60px;
+  height: 1px;
+  background: var(--gold-primary);
+  margin-top: 1.5rem;
+}
+
+/* ─── CONCLUSION CARDS ─── */
+.conclusion-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.conclusion-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.conclusion-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+}
+
+.conclusion-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold-primary), transparent);
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.conclusion-card:hover::before { opacity: 1; }
+
+.cc-icon {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.cc-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.05em;
+  color: var(--gold-primary);
+}
+
+.cc-role {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.cc-desc {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+/* ─── TOOL MAP TABLE ─── */
+.tool-map {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.82rem;
+}
+
+.tool-map thead th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border-strong);
+  text-align: left;
+  position: sticky;
+  top: 60px;
+  background: var(--bg-primary);
+  z-index: 10;
+}
+
+.tool-map tbody tr {
+  transition: background 0.3s;
+}
+
+.tool-map tbody tr:hover {
+  background: var(--bg-card);
+}
+
+.tool-map td {
+  padding: 1rem 1.2rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.tool-map .tool-name-cell {
+  font-weight: 500;
+  color: var(--gold-light);
+  white-space: nowrap;
+}
+
+.tool-map .tool-position {
+  color: var(--text-primary);
+}
+
+.tool-map .tool-when {
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-main {
+  background: rgba(201,168,76,0.15);
+  color: var(--gold-primary);
+  border: 1px solid rgba(201,168,76,0.3);
+}
+
+.badge-sub {
+  background: rgba(74,124,155,0.12);
+  color: var(--accent-blue);
+  border: 1px solid rgba(74,124,155,0.25);
+}
+
+.badge-wait {
+  background: rgba(90,88,80,0.15);
+  color: var(--text-muted);
+  border: 1px solid rgba(90,88,80,0.3);
+}
+
+.badge-cond {
+  background: rgba(61,139,110,0.12);
+  color: var(--accent-emerald);
+  border: 1px solid rgba(61,139,110,0.25);
+}
+
+/* ─── LAYER MAP ─── */
+.layer-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin: 3rem 0;
+}
+
+.layer-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  transition: all 0.3s ease;
+}
+
+.layer-card:hover {
+  border-color: var(--border-strong);
+}
+
+.layer-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+  margin-bottom: 0.8rem;
+}
+
+.layer-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.layer-tools {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* ─── TABS ─── */
+.tabs-container {
+  margin: 2rem 0;
+}
+
+.tabs-nav {
+  display: flex;
+  gap: 0;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tab-btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  padding: 1rem 1.5rem;
+  cursor: pointer;
+  white-space: nowrap;
+  position: relative;
+  transition: color 0.3s;
+}
+
+.tab-btn:hover { color: var(--text-secondary); }
+
+.tab-btn.active {
+  color: var(--gold-primary);
+}
+
+.tab-btn.active::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--gold-primary);
+}
+
+.tab-panel {
+  display: none;
+  padding-top: 2rem;
+}
+
+.tab-panel.active { display: block; }
+
+/* ─── COMPARISON TABLE ─── */
+.comp-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.8rem;
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.comp-table thead th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  padding: 1rem;
+  text-align: left;
+  background: rgba(201,168,76,0.05);
+  border-bottom: 1px solid var(--border);
+}
+
+.comp-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.comp-table tbody tr:last-child td { border-bottom: none; }
+
+.comp-table tbody tr:hover { background: var(--bg-card-hover); }
+
+.comp-table .scene { color: var(--text-primary); font-weight: 400; }
+.comp-table .first { color: var(--gold-light); }
+.comp-table .second { color: var(--text-secondary); }
+.comp-table .avoid { color: var(--text-muted); font-size: 0.75rem; }
+.comp-table .reason { color: var(--text-secondary); font-size: 0.75rem; line-height: 1.6; }
+
+/* ─── TOOL REVIEWS ─── */
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 1.5rem;
+}
+
+.review-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.review-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.review-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.review-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.review-tagline {
+  font-size: 0.75rem;
+  color: var(--gold-dark);
+}
+
+.review-body {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  line-height: 1.8;
+  margin-bottom: 1rem;
+}
+
+.review-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.review-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: rgba(201,168,76,0.08);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+.review-tag.strong {
+  color: var(--gold-primary);
+  background: rgba(201,168,76,0.12);
+}
+
+.review-tag.weak {
+  color: var(--accent-rose);
+  background: rgba(155,74,106,0.08);
+  border-color: rgba(155,74,106,0.15);
+}
+
+/* ─── VERSUS SECTION ─── */
+.versus-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.versus-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 1.5rem;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.versus-card:hover {
+  border-color: var(--border-strong);
+}
+
+.versus-side h4 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 0.05em;
+  color: var(--gold-light);
+  margin-bottom: 0.5rem;
+}
+
+.versus-side p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.versus-divider {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.4rem;
+  color: var(--text-muted);
+  padding: 0 1rem;
+}
+
+.versus-conclusion {
+  grid-column: 1 / -1;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+/* ─── PROPOSALS ─── */
+.proposal-block {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.proposal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  color: var(--gold-primary);
+  margin-bottom: 1rem;
+}
+
+.proposal-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.proposal-item {
+  display: flex;
+  align-items: baseline;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.proposal-item strong {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.proposal-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.8rem;
+  padding-left: 1.5rem;
+}
+
+/* ─── RULES ─── */
+.rules-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1rem;
+  counter-reset: rule;
+}
+
+.rule-item {
+  counter-increment: rule;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.rule-item:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
+.rule-item::before {
+  content: counter(rule, decimal-leading-zero);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 2rem;
+  color: var(--gold-dark);
+  opacity: 0.4;
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+}
+
+.rule-text {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  padding-right: 2rem;
+}
+
+/* ─── PART 2: 4-TOOL CONFIG ─── */
+.part-divider {
+  text-align: center;
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.part-divider::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--gold-primary));
+}
+
+.part-divider-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-dark);
+}
+
+.part-divider-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2rem, 5vw, 4rem);
+  color: var(--text-primary);
+  margin-top: 1rem;
+}
+
+/* ─── ROLE CARDS ─── */
+.role-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.role-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.role-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.role-card .role-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.role-card .role-tool-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.6rem;
+  letter-spacing: 0.05em;
+  color: var(--text-primary);
+}
+
+.role-card .role-subtitle {
+  font-size: 0.85rem;
+  color: var(--gold-primary);
+  margin-top: 0.3rem;
+}
+
+.role-card .role-desc {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+  margin-top: 1rem;
+  line-height: 1.7;
+}
+
+/* ─── TRIM OPTIONS ─── */
+.trim-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--bg-card);
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+}
+
+.trim-table thead th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  padding: 1rem;
+  text-align: left;
+  background: rgba(201,168,76,0.05);
+  border-bottom: 1px solid var(--border);
+}
+
+.trim-table td {
+  padding: 0.9rem 1rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  color: var(--text-secondary);
+}
+
+.trim-table tbody tr:last-child td { border-bottom: none; }
+.trim-table tbody tr:hover { background: var(--bg-card-hover); }
+
+/* ─── SUMMARY BOX ─── */
+.summary-box {
+  background: linear-gradient(135deg, rgba(201,168,76,0.08), rgba(201,168,76,0.02));
+  border: 1px solid var(--border-strong);
+  border-radius: 16px;
+  padding: 3rem;
+  margin: 4rem 0;
+  text-align: center;
+}
+
+.summary-box h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.05em;
+  color: var(--gold-primary);
+  margin-bottom: 1.5rem;
+}
+
+.summary-text {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 2;
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.summary-text strong {
+  color: var(--gold-light);
+  font-weight: 500;
+}
+
+/* ─── FOOTER ─── */
+.footer {
+  text-align: center;
+  padding: 4rem 2rem;
+  border-top: 1px solid var(--border);
+}
+
+.footer p {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  color: var(--text-muted);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .conclusion-grid { grid-template-columns: 1fr; }
+  .layer-grid { grid-template-columns: 1fr; }
+  .role-grid { grid-template-columns: 1fr; }
+  .versus-card {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+  .versus-divider { padding: 0.5rem 0; }
+  .nav-links { display: none; }
+  .comp-table { font-size: 0.72rem; }
+  .comp-table td, .comp-table th { padding: 0.7rem 0.6rem; }
+}
+
+@media (max-width: 600px) {
+  .section { padding: 4rem 1.2rem; }
+  .reviews-grid { grid-template-columns: 1fr; }
+  .rules-grid { grid-template-columns: 1fr; }
+  .tabs-nav { gap: 0; }
+  .tab-btn { padding: 0.8rem 1rem; font-size: 0.6rem; }
+}
+
+/* table wrapper for horizontal scroll on mobile */
+.table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 0 -0.5rem;
+  padding: 0 0.5rem;
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-logo">AI GUIDE 2026</div>
+  <ul class="nav-links">
+    <li><a href="#conclusion">結論</a></li>
+    <li><a href="#map">全体マップ</a></li>
+    <li><a href="#compare">用途別比較</a></li>
+    <li><a href="#reviews">ツール短評</a></li>
+    <li><a href="#versus">差分比較</a></li>
+    <li><a href="#proposal">導入提案</a></li>
+    <li><a href="#part2">4ツール運用</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Strategic Intelligence Report</div>
+  <h1 class="hero-title">
+    AI TOOLS<br>
+    <span>STRATEGIC GUIDE</span>
+  </h1>
+  <p class="hero-subtitle">14のAIツールを徹底比較 — 最適構成と実務運用ルール</p>
+  <p class="hero-date">March 2026 Edition</p>
+  <div class="hero-scroll">
+    <span>Scroll</span>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- SECTION 1: CONCLUSION -->
+<section class="section" id="conclusion">
+  <div class="section-header reveal">
+    <div class="section-number">01</div>
+    <h2 class="section-title">まず結論</h2>
+    <p class="section-title-en">Executive Summary</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="conclusion-grid reveal">
+    <div class="conclusion-card">
+      <div class="cc-icon">🧠</div>
+      <div class="cc-name">ChatGPT</div>
+      <div class="cc-role">考える・書く</div>
+      <div class="cc-desc">deep research、canvas、record mode、コネクタ群まで揃う汎用ワークベンチ。思考・執筆・要約の主軸。</div>
+    </div>
+    <div class="conclusion-card">
+      <div class="cc-icon">🔍</div>
+      <div class="cc-name">Perplexity</div>
+      <div class="cc-role">調べる・裏取りする</div>
+      <div class="cc-desc">引用付きの検索・調査。answer engine + deep research で、朝の情報収集から深掘り調査まで。</div>
+    </div>
+    <div class="conclusion-card">
+      <div class="cc-icon">📚</div>
+      <div class="cc-name">NotebookLM</div>
+      <div class="cc-role">自分の資料を読む・整理する</div>
+      <div class="cc-desc">持ち込みソースに根拠を固定した読解。引用付き回答、学習ガイド、音声、マインドマップまで。</div>
+    </div>
+  </div>
+
+  <div class="reveal" style="margin-top: 2rem;">
+    <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.9; max-width: 800px;">
+      この3つで<strong style="color: var(--gold-light);">「考える」「調べる」「読む」</strong>が分かれるので、運用ルールが最も簡単です。<br>
+      4つ目に足すなら <strong style="color: var(--gold-light);">Dify</strong>（AIを「使う」から「仕組みにする」段階へ）。<br>
+      Claude / Gemini / Copilot は優秀でも主軸の置き方が変わるタイプ — Google仕事圏ならGemini、M365仕事圏ならCopilot、長文精読重視ならClaude。
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 2: MAP -->
+<section class="section" id="map">
+  <div class="section-header reveal">
+    <div class="section-number">02</div>
+    <h2 class="section-title">全体マップ</h2>
+    <p class="section-title-en">Tool Landscape & Positioning</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table class="tool-map">
+      <thead>
+        <tr>
+          <th>ツール</th>
+          <th>ポジション</th>
+          <th>開く場面</th>
+          <th>判断</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="tool-name-cell">ChatGPT</td>
+          <td class="tool-position">汎用の仕事OS</td>
+          <td class="tool-when">考える、書く、要約、会議後整理</td>
+          <td><span class="badge badge-main">メイン</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Claude</td>
+          <td class="tool-position">精読・長文・熟考の相棒</td>
+          <td class="tool-when">長文読み込み、論点詰め、文章磨き</td>
+          <td><span class="badge badge-sub">補助</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Gemini</td>
+          <td class="tool-position">Google仕事圏の実務AI</td>
+          <td class="tool-when">Gmail / Drive / Docs / Calendar</td>
+          <td><span class="badge badge-cond">条件付き</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Copilot</td>
+          <td class="tool-position">Microsoft 365 内蔵AI</td>
+          <td class="tool-when">Outlook / Teams / Word / Excel / PPT</td>
+          <td><span class="badge badge-cond">条件付き</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Grok</td>
+          <td class="tool-position">速報とXの温度感を見るAI</td>
+          <td class="tool-when">いま何が起きているかを掴む</td>
+          <td><span class="badge badge-sub">補助</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Perplexity</td>
+          <td class="tool-position">検索代替の本命</td>
+          <td class="tool-when">朝の情報収集、裏取り、引用調査</td>
+          <td><span class="badge badge-main">メイン</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">NotebookLM</td>
+          <td class="tool-position">持ち込み資料を読むAIノート</td>
+          <td class="tool-when">PDF群、会議資料、社内文書</td>
+          <td><span class="badge badge-main">メイン</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Dify</td>
+          <td class="tool-position">AI業務フローを作る基盤</td>
+          <td class="tool-when">AIボット、RAG、業務自動化</td>
+          <td><span class="badge badge-sub">補助</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Genspark</td>
+          <td class="tool-position">全部入りAIワークスペース</td>
+          <td class="tool-when">資料・表・画像・動画を一気通貫</td>
+          <td><span class="badge badge-wait">様子見</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Stitch</td>
+          <td class="tool-position">UIたたき台をすぐ作る道具</td>
+          <td class="tool-when">アプリ画面モック、UI試作</td>
+          <td><span class="badge badge-wait">様子見</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Antigravity</td>
+          <td class="tool-position">エージェント前提の開発環境</td>
+          <td class="tool-when">コードベースを跨ぐAI開発</td>
+          <td><span class="badge badge-wait">様子見</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Napkin AI</td>
+          <td class="tool-position">文章を図に変える道具</td>
+          <td class="tool-when">文章を図解、チャート化</td>
+          <td><span class="badge badge-sub">補助</span></td>
+        </tr>
+        <tr>
+          <td class="tool-name-cell">Sora</td>
+          <td class="tool-position">動画専用スタジオ</td>
+          <td class="tool-when">動画が成果物の時</td>
+          <td><span class="badge badge-wait">様子見</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="layer-grid reveal">
+    <div class="layer-card">
+      <div class="layer-label">Layer 01</div>
+      <div class="layer-title">考えて作る層</div>
+      <div class="layer-tools">ChatGPT / Claude / Gemini / Copilot</div>
+    </div>
+    <div class="layer-card">
+      <div class="layer-label">Layer 02</div>
+      <div class="layer-title">調べて読む層</div>
+      <div class="layer-tools">Perplexity / Grok / NotebookLM</div>
+    </div>
+    <div class="layer-card">
+      <div class="layer-label">Layer 03</div>
+      <div class="layer-title">仕組みにする層</div>
+      <div class="layer-tools">Dify / Antigravity / Stitch</div>
+    </div>
+    <div class="layer-card">
+      <div class="layer-label">Layer 04</div>
+      <div class="layer-title">見せる・一気通貫で作る層</div>
+      <div class="layer-tools">Napkin AI / Sora / Genspark</div>
+    </div>
+  </div>
+
+  <p class="reveal" style="font-size: 0.82rem; color: var(--text-muted); text-align: center; margin-top: 1rem;">
+    コツ: 同じ層のツールを何本も同時導入しないこと。個人なら各層1〜2本で十分。
+  </p>
+</section>
+
+<!-- SECTION 3: COMPARISON -->
+<section class="section" id="compare">
+  <div class="section-header reveal">
+    <div class="section-number">03</div>
+    <h2 class="section-title">用途別比較表</h2>
+    <p class="section-title-en">Use-Case Comparison Matrix</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="tabs-container reveal">
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="tab1">情報収集・調査・読解</button>
+      <button class="tab-btn" data-tab="tab2">思考整理・執筆・資料化</button>
+      <button class="tab-btn" data-tab="tab3">ナレッジ・自動化・開発</button>
+    </div>
+
+    <div class="tab-panel active" id="tab1">
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead><tr><th>業務シーン</th><th>第一候補</th><th>第二候補</th><th>避けたい</th><th>理由</th></tr></thead>
+          <tbody>
+            <tr><td class="scene">朝の情報収集</td><td class="first">Perplexity</td><td class="second">Grok</td><td class="avoid">NotebookLM</td><td class="reason">Perplexityはreal-time answer engine + deep research。Grokは温度感把握。</td></tr>
+            <tr><td class="scene">速報確認</td><td class="first">Grok</td><td class="second">Perplexity</td><td class="avoid">NotebookLM</td><td class="reason">Grokはreal-time + X search。Perplexityは裏取り向き。</td></tr>
+            <tr><td class="scene">深掘り調査</td><td class="first">Perplexity</td><td class="second">ChatGPT</td><td class="avoid">Grok</td><td class="reason">数十検索・数百ソースをレポート化。ChatGPTもdeep researchが強い。</td></tr>
+            <tr><td class="scene">長文読解</td><td class="first">NotebookLM</td><td class="second">Claude</td><td class="avoid">Grok</td><td class="reason">ソース固定・引用付き回答。ClaudeはProjects/Artifactsで長文を詰めやすい。</td></tr>
+            <tr><td class="scene">検索の代替</td><td class="first">Perplexity</td><td class="second">ChatGPT</td><td class="avoid">NotebookLM</td><td class="reason">answer engineとして設計。NotebookLMは自前資料用。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab2">
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead><tr><th>業務シーン</th><th>第一候補</th><th>第二候補</th><th>避けたい</th><th>理由</th></tr></thead>
+          <tbody>
+            <tr><td class="scene">会議前の論点整理</td><td class="first">ChatGPT</td><td class="second">Copilot</td><td class="avoid">Grok</td><td class="reason">canvas / record / deep researchで論点整理。M365ならCopilot。</td></tr>
+            <tr><td class="scene">壁打ち</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="avoid">Perplexity</td><td class="reason">ChatGPTはsoundboard的。Claudeは落ち着いて詰める。</td></tr>
+            <tr><td class="scene">企画発想</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="avoid">Dify</td><td class="reason">発想を広げるChatGPT、論点を締めるClaude。Difyは実装向き。</td></tr>
+            <tr><td class="scene">文章作成</td><td class="first">Claude</td><td class="second">ChatGPT</td><td class="avoid">Grok</td><td class="reason">Projects/Artifactsと長時間タスク性能。canvasの編集支援も強い。</td></tr>
+            <tr><td class="scene">メール作成</td><td class="first">Copilot</td><td class="second">ChatGPT</td><td class="avoid">NotebookLM</td><td class="reason">Outlook中心ならCopilotが最短。</td></tr>
+            <tr><td class="scene">提案文作成</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="avoid">Grok</td><td class="reason">骨子から説得構造まで広く使え、Claudeが磨き込みを補う。</td></tr>
+            <tr><td class="scene">要約</td><td class="first">NotebookLM</td><td class="second">ChatGPT</td><td class="avoid">Grok</td><td class="reason">引用付き要約と派生物生成。ChatGPTは会議・音声要約。</td></tr>
+            <tr><td class="scene">図解化</td><td class="first">Napkin AI</td><td class="second">NotebookLM</td><td class="avoid">Stitch</td><td class="reason">text-to-visual専用。NotebookLMはinfographics変換可能。</td></tr>
+            <tr><td class="scene">雑に考えたい</td><td class="first">ChatGPT</td><td class="second">Grok</td><td class="avoid">NotebookLM</td><td class="reason">ChatGPTが最も無難。Grokはウィットと速報感。</td></tr>
+            <tr><td class="scene">精度高く詰めたい</td><td class="first">Claude</td><td class="second">NotebookLM</td><td class="avoid">Grok</td><td class="reason">Claudeで詰め、NotebookLMで引用確認が堅い。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tab3">
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead><tr><th>業務シーン</th><th>第一候補</th><th>第二候補</th><th>避けたい</th><th>理由</th></tr></thead>
+          <tbody>
+            <tr><td class="scene">動画生成</td><td class="first">Sora</td><td class="second">Gemini</td><td class="avoid">NotebookLM</td><td class="reason">動画専用。GeminiはVeo 3.1で短い動画を素早く。</td></tr>
+            <tr><td class="scene">社内ナレッジ整理</td><td class="first">NotebookLM</td><td class="second">Dify</td><td class="avoid">Sora</td><td class="reason">読む・整理ならNotebookLM。AIアプリ化ならDify。</td></tr>
+            <tr><td class="scene">ワークフロー自動化</td><td class="first">Dify</td><td class="second">Copilot</td><td class="avoid">ChatGPT</td><td class="reason">agentic workflows / API / embed。M365ならCopilotエージェント。</td></tr>
+            <tr><td class="scene">AIアプリ開発</td><td class="first">Dify</td><td class="second">Antigravity</td><td class="avoid">NotebookLM</td><td class="reason">no/low-codeで早い。Antigravityは開発向き。</td></tr>
+            <tr><td class="scene">プロトタイプ</td><td class="first">Stitch</td><td class="second">Gemini</td><td class="avoid">Napkin AI</td><td class="reason">UIとfrontend code〜Figma export。Gemini Canvasも素早い。</td></tr>
+            <tr><td class="scene">チーム導入</td><td class="first">ChatGPT</td><td class="second">Copilot</td><td class="avoid">Grok</td><td class="reason">環境中立ならChatGPT Business。M365ならCopilot。</td></tr>
+            <tr><td class="scene">個人利用</td><td class="first">ChatGPT</td><td class="second">Perplexity</td><td class="avoid">Copilot</td><td class="reason">最も守備範囲が広い。PerplexityがM365非依存で情報補完。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: REVIEWS -->
+<section class="section" id="reviews">
+  <div class="section-header reveal">
+    <div class="section-number">04</div>
+    <h2 class="section-title">ツール別短評</h2>
+    <p class="section-title-en">Tool Reviews</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="reviews-grid reveal">
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(201,168,76,0.12);">🧠</div>
+        <div>
+          <div class="review-name">ChatGPT</div>
+          <div class="review-tagline">汎用の仕事OS</div>
+        </div>
+      </div>
+      <div class="review-body">deep research、canvas、record mode、コネクタ群まで揃う。1つに寄せて考える・書く・まとめる人に最も向く。社内RAGの本番配備にはDifyが自然。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">会議前整理</span>
+        <span class="review-tag strong">提案文</span>
+        <span class="review-tag strong">音声要約</span>
+        <span class="review-tag weak">速報初動</span>
+        <span class="review-tag weak">本番WF実装</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(106,74,155,0.12);">✍️</div>
+        <div>
+          <div class="review-name">Claude</div>
+          <div class="review-tagline">精読・長文・熟考の相棒</div>
+        </div>
+      </div>
+      <div class="review-body">Projects / Artifactsと長時間タスク性能が活きる。文章品質や論点精度を重視する人に向く。検索専用の入口やOffice/Google埋め込みは弱い。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">長文ドラフト</span>
+        <span class="review-tag strong">精読</span>
+        <span class="review-tag strong">論点磨き</span>
+        <span class="review-tag weak">情報収集入口</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(74,124,155,0.12);">💎</div>
+        <div>
+          <div class="review-name">Gemini</div>
+          <div class="review-tagline">Google仕事圏の実務AI</div>
+        </div>
+      </div>
+      <div class="review-body">Deep ResearchがGoogle Search・Gmail・Drive・NotebookLMを横断。Canvasでdocs/slides/code/appsを作れ、Veo 3.1の動画生成まで。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">Gmail連携</span>
+        <span class="review-tag strong">Drive横断</span>
+        <span class="review-tag strong">Veo動画</span>
+        <span class="review-tag weak">Google外</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(61,139,110,0.12);">📎</div>
+        <div>
+          <div class="review-name">Copilot</div>
+          <div class="review-tagline">Microsoft 365 内蔵AI</div>
+        </div>
+      </div>
+      <div class="review-body">Outlook/Teams/Word/Excel/PPTの流れを壊さずに使える。Office中心なら最強。環境中立の個人利用には重い。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">メール</span>
+        <span class="review-tag strong">会議要約</span>
+        <span class="review-tag strong">Excel分析</span>
+        <span class="review-tag weak">M365外</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(155,74,106,0.12);">⚡</div>
+        <div>
+          <div class="review-name">Grok</div>
+          <div class="review-tagline">速報とXの温度感</div>
+        </div>
+      </div>
+      <div class="review-body">real-time searchとX search、creative/collaborative応答が特徴。速報の入口にはハマるが、提案書の最終稿には向かない。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">速報</span>
+        <span class="review-tag strong">X温度感</span>
+        <span class="review-tag weak">正式文書</span>
+        <span class="review-tag weak">根拠固め</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(201,168,76,0.12);">🔍</div>
+        <div>
+          <div class="review-name">Perplexity</div>
+          <div class="review-tagline">検索代替の本命</div>
+        </div>
+      </div>
+      <div class="review-body">answer engine、deep research、引用、社内知識検索、create files/appsまで。正しく調べたい人のファーストチョイス。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">情報収集</span>
+        <span class="review-tag strong">事実確認</span>
+        <span class="review-tag strong">引用付き調査</span>
+        <span class="review-tag weak">壁打ち</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(74,124,155,0.12);">📚</div>
+        <div>
+          <div class="review-name">NotebookLM</div>
+          <div class="review-tagline">持ち込み資料を読むAIノート</div>
+        </div>
+      </div>
+      <div class="review-body">PDF、Web、YouTube、音声、Docs、Slidesを読み込み、引用付き回答〜マインドマップ〜インフォグラフィックまで。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">資料読解</span>
+        <span class="review-tag strong">引用要約</span>
+        <span class="review-tag strong">音声生成</span>
+        <span class="review-tag weak">情報探索</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(61,139,110,0.12);">⚙️</div>
+        <div>
+          <div class="review-name">Dify</div>
+          <div class="review-tagline">AI業務フローを作る基盤</div>
+        </div>
+      </div>
+      <div class="review-body">ビジュアルワークフロー、Knowledge/RAG、API、埋め込み、公開、セルフホストが揃う。仕組み化フェーズで効く。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">社内Bot</span>
+        <span class="review-tag strong">RAG</span>
+        <span class="review-tag strong">自動化</span>
+        <span class="review-tag weak">壁打ち</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(155,74,106,0.12);">🚀</div>
+        <div>
+          <div class="review-name">Genspark</div>
+          <div class="review-tagline">全部入りAIワークスペース</div>
+        </div>
+      </div>
+      <div class="review-body">Super Agentが複数モデルを束ね、Slides/Sheets/Docs/Video まで一気通貫。すでに回っている構成とは重複しやすい。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">一気通貫</span>
+        <span class="review-tag strong">複数モデル</span>
+        <span class="review-tag weak">役割分担</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="review-header">
+        <div class="review-icon" style="background: rgba(106,74,155,0.12);">🎨</div>
+        <div>
+          <div class="review-name">Stitch / Napkin / Sora</div>
+          <div class="review-tagline">用途特化ツール群</div>
+        </div>
+      </div>
+      <div class="review-body">Stitch = UI試作とFigma export。Napkin AI = text-to-visual専用。Sora = 動画専用スタジオ。それぞれ成果物が必要な時だけ。</div>
+      <div class="review-tags">
+        <span class="review-tag strong">UI試作</span>
+        <span class="review-tag strong">図解</span>
+        <span class="review-tag strong">動画</span>
+        <span class="review-tag weak">汎用用途</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: VERSUS -->
+<section class="section" id="versus">
+  <div class="section-header reveal">
+    <div class="section-number">05</div>
+    <h2 class="section-title">迷いやすい組み合わせの差分</h2>
+    <p class="section-title-en">Head-to-Head Comparisons</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="versus-list reveal">
+    <div class="versus-card">
+      <div class="versus-side">
+        <h4>ChatGPT</h4>
+        <p>考える・書く・調べる・会議後処理まで1つで回したい時</p>
+      </div>
+      <div class="versus-divider">VS</div>
+      <div class="versus-side">
+        <h4>Claude</h4>
+        <p>長文を読み込み、文章や論点を静かに詰めたい時</p>
+      </div>
+      <div class="versus-conclusion">→ ChatGPTを主軸、Claudeを補助。ただし文章品質と長文精読が仕事の中心ならClaudeを主軸に。</div>
+    </div>
+
+    <div class="versus-card">
+      <div class="versus-side">
+        <h4>ChatGPT</h4>
+        <p>環境中立で汎用に回したい時</p>
+      </div>
+      <div class="versus-divider">VS</div>
+      <div class="versus-side">
+        <h4>Gemini</h4>
+        <p>Gmail / Drive / Docsが前提の時</p>
+      </div>
+      <div class="versus-conclusion">→ どちらか一方で十分。Google仕事圏ならGemini、そうでなければChatGPT。</div>
+    </div>
+
+    <div class="versus-card">
+      <div class="versus-side">
+        <h4>Perplexity</h4>
+        <p>引用付きで調べ、裏取りしたい時</p>
+      </div>
+      <div class="versus-divider">VS</div>
+      <div class="versus-side">
+        <h4>Grok</h4>
+        <p>速報やXの温度感を見たい時</p>
+      </div>
+      <div class="versus-conclusion">→ Perplexityをメイン、Grokを補助。Grokは入口、Perplexityは確認。</div>
+    </div>
+
+    <div class="versus-card">
+      <div class="versus-side">
+        <h4>NotebookLM</h4>
+        <p>既に資料束があり、その中で正確に読みたい時</p>
+      </div>
+      <div class="versus-divider">VS</div>
+      <div class="versus-side">
+        <h4>Perplexity</h4>
+        <p>まず外の情報を探す時</p>
+      </div>
+      <div class="versus-conclusion">→ 両方あると強い。順番は「Perplexityで探す → NotebookLMで読む」。</div>
+    </div>
+
+    <div class="versus-card">
+      <div class="versus-side">
+        <h4>Dify</h4>
+        <p>繰り返し動くAIアプリや業務フローにしたい時</p>
+      </div>
+      <div class="versus-divider">VS</div>
+      <div class="versus-side">
+        <h4>ChatGPT</h4>
+        <p>その場で考えたい時</p>
+      </div>
+      <div class="versus-conclusion">→ 役割が違うので併用。ChatGPTは作業者、Difyは仕組み化の工場。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 6: PROPOSAL -->
+<section class="section" id="proposal">
+  <div class="section-header reveal">
+    <div class="section-number">06</div>
+    <h2 class="section-title">導入提案</h2>
+    <p class="section-title-en">Deployment Recommendations</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="reveal">
+    <div class="proposal-block">
+      <div class="proposal-title">👤 個人利用の最適構成</div>
+      <div class="proposal-items">
+        <div class="proposal-item"><strong>ChatGPT + Perplexity + NotebookLM</strong> — 考える・書く、調べる、自分の資料を読む、の3役がきれいに分かれる</div>
+        <div class="proposal-item"><strong>+ Napkin AI（必要なら）</strong> — 資料の図解だけを最小追加</div>
+      </div>
+    </div>
+
+    <div class="proposal-block">
+      <div class="proposal-title">👥 5人チームの最適構成</div>
+      <div class="proposal-items">
+        <div class="proposal-item"><strong>ChatGPT Business + Perplexity + Dify</strong> — 共有プロジェクト、調査、社内AIアプリ</div>
+      </div>
+      <div class="proposal-note">M365が濃い → ChatGPTをCopilotに置換 ／ Google Workspaceが濃い → Gemini + NotebookLMに置換</div>
+    </div>
+
+    <div class="proposal-block">
+      <div class="proposal-title">💻 開発を伴う場合</div>
+      <div class="proposal-items">
+        <div class="proposal-item"><strong>Dify + Antigravity + Stitch + ChatGPT</strong> — アプリ化、コード開発、UI試作、仕様整理</div>
+      </div>
+      <div class="proposal-note">長文仕様の詰めが多いなら ChatGPT を Claude に差し替え可</div>
+    </div>
+  </div>
+
+  <h3 class="reveal" style="font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; letter-spacing: 0.05em; margin: 3rem 0 1.5rem; color: var(--text-primary);">使い分けルール10個</h3>
+
+  <div class="rules-grid reveal">
+    <div class="rule-item"><div class="rule-text">最新情報を知りたい時は、まず Perplexity。</div></div>
+    <div class="rule-item"><div class="rule-text">速報の空気感だけ知りたい時だけ Grok。終わったら Perplexity で裏取り。</div></div>
+    <div class="rule-item"><div class="rule-text">自分の資料を読む時は NotebookLM を先に開く。</div></div>
+    <div class="rule-item"><div class="rule-text">考えを広げる、骨子を作る、文章にする時は ChatGPT。</div></div>
+    <div class="rule-item"><div class="rule-text">ChatGPT で作った骨子の根拠確認は Perplexity か NotebookLM に戻す。</div></div>
+    <div class="rule-item"><div class="rule-text">同じ依頼が3回出たら、次は Dify で仕組み化を検討。</div></div>
+    <div class="rule-item"><div class="rule-text">図が欲しくなった瞬間に Napkin AI。PowerPoint で図を頑張らない。</div></div>
+    <div class="rule-item"><div class="rule-text">Google のメール・ドライブが一次情報なら Gemini を使う。</div></div>
+    <div class="rule-item"><div class="rule-text">Outlook・Teams・Word・Excelが一次情報なら Copilot を使う。</div></div>
+    <div class="rule-item"><div class="rule-text">動画が成果物 → Sora、画面UIが成果物 → Stitch。それ以外は不要。</div></div>
+  </div>
+</section>
+
+<!-- PART 2 DIVIDER -->
+<div class="part-divider" id="part2">
+  <div class="part-divider-label">Part Two — Practical Operations</div>
+  <div class="part-divider-title">4ツール課金前提の<br>実務運用ガイド</div>
+</div>
+
+<!-- SECTION 7: 4-TOOL ROLES -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">07</div>
+    <h2 class="section-title">4ツールの役割固定</h2>
+    <p class="section-title-en">Four-Tool Role Assignment</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="role-grid reveal">
+    <div class="role-card">
+      <span class="role-badge" style="background: rgba(201,168,76,0.15); color: var(--gold-primary); border: 1px solid rgba(201,168,76,0.3);">主軸</span>
+      <div class="role-tool-name">ChatGPT</div>
+      <div class="role-subtitle">仕事の母艦</div>
+      <div class="role-desc">論点整理、提案骨子、調査まとめ、仕様設計、資料の中身づくり。まず開くのはここ。deep research、canvas、Codexアプリの並列管理まで。</div>
+    </div>
+    <div class="role-card">
+      <span class="role-badge" style="background: rgba(106,74,155,0.15); color: #a87cdb; border: 1px solid rgba(106,74,155,0.3);">主軸2</span>
+      <div class="role-tool-name">Claude</div>
+      <div class="role-subtitle">精度を詰める相棒</div>
+      <div class="role-desc">既存コードベースの改修、デバッグ、レビュー、長文の磨き込み。Claude Codeの文脈保持が強く、本気のrepo作業は第一候補。</div>
+    </div>
+    <div class="role-card">
+      <span class="role-badge" style="background: rgba(74,124,155,0.15); color: var(--accent-blue); border: 1px solid rgba(74,124,155,0.3);">条件付き主力</span>
+      <div class="role-tool-name">Gemini</div>
+      <div class="role-subtitle">Google専用機</div>
+      <div class="role-desc">Google Slides / Docs / Drive / Gmailの中でそのまま仕事したい時。スライド内で新規生成、要約、Driveファイル参照が可能。</div>
+    </div>
+    <div class="role-card">
+      <span class="role-badge" style="background: rgba(61,139,110,0.15); color: var(--accent-emerald); border: 1px solid rgba(61,139,110,0.3);">用途特化</span>
+      <div class="role-tool-name">Genspark</div>
+      <div class="role-subtitle">完成品ブースター</div>
+      <div class="role-desc">今日中に見栄えのいいdeckを出したい、1発でdemo appを作りたい時。リサーチ→アウトライン→出典付きスライド→書き出しまで一気通貫。</div>
+    </div>
+  </div>
+
+  <p class="reveal" style="font-size: 0.85rem; color: var(--text-secondary); margin-top: 2rem; line-height: 1.8;">
+    ChatGPTとClaudeは<strong style="color: var(--gold-light);">「能力の主戦力」</strong>、GeminiとGensparkは<strong style="color: var(--gold-light);">「出力先の都合で使い分ける道具」</strong>。
+  </p>
+</section>
+
+<!-- SECTION 8: SLIDES & CODE -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">08</div>
+    <h2 class="section-title">スライド作成 & コーディング</h2>
+    <p class="section-title-en">Slides & Coding Decision Matrix</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="tabs-container reveal">
+    <div class="tabs-nav">
+      <button class="tab-btn active" data-tab="tabSlides">スライド作成</button>
+      <button class="tab-btn" data-tab="tabCode">コーディング</button>
+    </div>
+
+    <div class="tab-panel active" id="tabSlides">
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead><tr><th>やりたいこと</th><th>第一候補</th><th>第二候補</th><th>実務判断</th></tr></thead>
+          <tbody>
+            <tr><td class="scene">論点整理・ストーリー設計</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="reason">中身の論理はChatGPTが一番ぶれにくい</td></tr>
+            <tr><td class="scene">完成deckを最速で出す</td><td class="first">Genspark</td><td class="second">Gemini</td><td class="reason">見栄え付きで即形に強い</td></tr>
+            <tr><td class="scene">Google Slidesで仕上げる</td><td class="first">Gemini</td><td class="second">Genspark</td><td class="reason">Google スライド内完結ならGemini</td></tr>
+            <tr><td class="scene">既存資料からdeck化</td><td class="first">Genspark</td><td class="second">ChatGPT</td><td class="reason">資料投入→構造化→書き出しが速い</td></tr>
+            <tr><td class="scene">技術提案・複雑な分析</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="reason">ロジックを作ってからdeck化</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;">
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+          <strong style="color: var(--gold-light);">最強フロー:</strong> ChatGPTで骨子 → Gensparkでdeck化 → 必要ならGeminiでGoogle Slides上で仕上げ
+        </p>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="tabCode">
+      <div class="table-wrap">
+        <table class="comp-table">
+          <thead><tr><th>やりたいこと</th><th>第一候補</th><th>第二候補</th><th>実務判断</th></tr></thead>
+          <tbody>
+            <tr><td class="scene">要件→実装一気通貫</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="reason">仕様と説明まで含めるならChatGPTが楽</td></tr>
+            <tr><td class="scene">大規模コードベース改修</td><td class="first">Claude</td><td class="second">ChatGPT</td><td class="reason">本気のrepo作業はClaude第一候補</td></tr>
+            <tr><td class="scene">デバッグ・リファクタ</td><td class="first">Claude</td><td class="second">ChatGPT</td><td class="reason">Claude Codeの文脈保持が強い</td></tr>
+            <tr><td class="scene">複数エージェント並行</td><td class="first">ChatGPT</td><td class="second">Claude</td><td class="reason">Codexアプリの並列管理が分かりやすい</td></tr>
+            <tr><td class="scene">1発Webアプリ/demo</td><td class="first">Genspark</td><td class="second">ChatGPT</td><td class="reason">0→1の速さはGensparkが強い</td></tr>
+            <tr><td class="scene">Google/Colab寄り試作</td><td class="first">Gemini</td><td class="second">ChatGPT</td><td class="reason">Google側に寄るほどGeminiが便利</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top: 1.5rem; padding: 1.5rem; background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;">
+        <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+          <strong style="color: var(--gold-light);">結論:</strong> コードそのものが主戦場なら<strong style="color: #a87cdb;">Claude</strong>、コードを含む仕事全体が主戦場なら<strong style="color: var(--gold-primary);">ChatGPT</strong>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 9: TRIM -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">09</div>
+    <h2 class="section-title">減らすなら、こうする</h2>
+    <p class="section-title-en">Scaling Down Options</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="table-wrap reveal">
+    <table class="trim-table">
+      <thead><tr><th>構成</th><th>組み合わせ</th><th>向いている人</th></tr></thead>
+      <tbody>
+        <tr><td style="color: var(--gold-light);">4つ維持</td><td>ChatGPT + Claude + Gemini + Genspark</td><td>コードも資料も毎週重い</td></tr>
+        <tr><td style="color: var(--gold-light);">3つに減らすA</td><td>ChatGPT + Claude + Gemini</td><td>Google Workspaceが仕事の中心</td></tr>
+        <tr><td style="color: var(--gold-light);">3つに減らすB</td><td>ChatGPT + Claude + Genspark</td><td>Google依存薄、完成スライド頻出</td></tr>
+        <tr><td style="color: var(--gold-primary); font-weight: 500;">2つに減らす</td><td>ChatGPT + Claude</td><td>いちばん無難で強い最小構成</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="reveal" style="margin-top: 2rem;">
+    <p style="font-size: 0.85rem; color: var(--text-secondary); line-height: 1.8;">
+      <strong style="color: var(--gold-light);">判断基準:</strong> ChatGPTとClaudeは土台として残す。GeminiとGensparkは出力先で選ぶ。課金を減らすなら、最初に見直すのはGeminiかGensparkであって、ChatGPTとClaudeではない。
+    </p>
+  </div>
+</section>
+
+<!-- SECTION 10: FINAL RULES -->
+<section class="section">
+  <div class="section-header reveal">
+    <div class="section-number">10</div>
+    <h2 class="section-title">4ツール運用ルール10個</h2>
+    <p class="section-title-en">Operational Rules for 4-Tool Setup</p>
+    <div class="section-divider"></div>
+  </div>
+
+  <div class="rules-grid reveal">
+    <div class="rule-item"><div class="rule-text">まず開くのは ChatGPT。</div></div>
+    <div class="rule-item"><div class="rule-text">コードベースを触る仕事になったら Claude。</div></div>
+    <div class="rule-item"><div class="rule-text">最終成果物が Google Slides なら Gemini。</div></div>
+    <div class="rule-item"><div class="rule-text">最終成果物が「すぐ出せる deck」なら Genspark。</div></div>
+    <div class="rule-item"><div class="rule-text">技術提案資料は ChatGPT/Claude で中身を作ってから Genspark/Gemini に渡す。</div></div>
+    <div class="rule-item"><div class="rule-text">Genspark を思考の主軸にしない。完成品ブースターとして使う。</div></div>
+    <div class="rule-item"><div class="rule-text">Gemini を雑談・壁打ちの主力にしない。Google 内作業に限定する。</div></div>
+    <div class="rule-item"><div class="rule-text">Claude をスライド作成ツールとして使いすぎない。言葉とコードを詰める役。</div></div>
+    <div class="rule-item"><div class="rule-text">1回で終わる試作は Genspark、本番実装は Claude/ChatGPT。</div></div>
+    <div class="rule-item"><div class="rule-text">課金を減らすなら、最初に見直すのは Gemini か Genspark。</div></div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section class="section">
+  <div class="summary-box reveal">
+    <h3>3行要約</h3>
+    <div class="summary-text">
+      主軸は <strong>ChatGPT・Perplexity・NotebookLM</strong>。<br>
+      Difyは"AIを使う"から"AIを仕組みにする"段階で追加、Napkin AIは図解の即戦力。<br>
+      Gemini / Copilotは環境依存、Grok / Sora / Stitch / Antigravity / Gensparkは用途限定で十分。
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <p>AI TOOLS STRATEGIC GUIDE — MARCH 2026 EDITION</p>
+</footer>
+
+<script>
+// Scroll reveal
+const revealElements = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+revealElements.forEach(el => observer.observe(el));
+
+// Nav visibility
+const nav = document.getElementById('nav');
+let lastScroll = 0;
+window.addEventListener('scroll', () => {
+  const st = window.scrollY;
+  if (st > window.innerHeight * 0.7) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+  lastScroll = st;
+});
+
+// Tabs
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const container = btn.closest('.tabs-container');
+    container.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    container.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+
+// Smooth scroll for nav links
+document.querySelectorAll('.nav-links a').forEach(a => {
+  a.addEventListener('click', (e) => {
+    e.preventDefault();
+    const target = document.querySelector(a.getAttribute('href'));
+    if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
